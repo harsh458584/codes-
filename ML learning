@@ -1,1 +1,36 @@
+hello guys 
+its gemma 4.2b codes files u can do this ... 
+here i add u the bot code for gemma 4_b 
+print("🤖 Chatbot initialized! Type 'quit' to stop.")
 
+while True:
+    user_message = input("\nYou: ")
+
+    if user_message.lower() == 'quit':
+        print("Chat ended. See you later!")
+        break
+
+    # 1. Use the official chat template instead of manual tags
+    messages = [
+        {"role": "user", "content": user_message}
+    ]
+    # This automatically adds the exact hidden tokens Gemma 4 needs
+    prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+    try:
+        # 2. Process text and send to GPU
+        inputs = processor(text=prompt, return_tensors="pt").to("cuda")
+
+        # 3. Generate the response
+        output = model.generate(inputs, max_new_tokens=150)
+
+        # 4. Slice off the prompt and decode ONLY the new words
+        input_length = inputs["input_ids"].shape[1]
+        generated_tokens = output[0][input_length:]
+        clean_response = processor.decode(generated_tokens, skip_special_tokens=True)
+
+        print(f"🤖 Bot: {clean_response.strip()}")
+
+    except Exception as e:
+        print(f"\nOops, an error occurred: {e}")
+        break
