@@ -1,6 +1,7 @@
-hello guys 
-its gemma 4.2b codes files u can do this ... 
-here i add u the bot code for gemma 4_b 
+#hello guys 
+#its gemma 4.2b codes files u can do this ... 
+#here i add u the bot code for gemma 4_b 
+
 print("🤖 Chatbot initialized! Type 'quit' to stop.")
 
 while True:
